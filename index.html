@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+
+                score += 1
+                score_text.innerHTML = f"Score: {score}"
+
+
+
+def shoot():
+    global last_shot
+
+    now = window.performance.now()
+
+    if now - last_shot > 150:
+        bullets.append({
+            "x": player["x"] + 40,
+            "y": player["y"] + 18,
+            "w": 12,
+            "h": 4
+        })
+
+        last_shot = now
+
+
+# ================= GAME LOOP =================
+
+def loop(*args):
+    global is_game_over
+
+    if is_game_over:
+        return
+
+    draw_background()
+
+    update_player()
+    update_bullets()
+    update_enemies()
+    check_collisions()
+
+    draw_player()
+    draw_bullets()
+    draw_enemies()
+
+    if hp <= 0:
+        is_game_over = True
+        gameover.style.display = "block"
+        return
+
+    window.requestAnimationFrame(loop_proxy)
+
+
+# ================= INPUT =================
+
+def keydown(event):
+    keys[event.key] = True
+
+    if event.key == " ":
+        shoot()
+
+
+
+def keyup(event):
+    keys[event.key] = False
+
+
+keydown_proxy = create_proxy(keydown)
+keyup_proxy = create_proxy(keyup)
+loop_proxy = create_proxy(loop)
+
+
+document.addEventListener("keydown", keydown_proxy)
+document.addEventListener("keyup", keyup_proxy)
+
+window.requestAnimationFrame(loop_proxy)
+
+</py-script>
+
+</body>
+</html>
